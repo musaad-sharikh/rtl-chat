@@ -98,6 +98,8 @@ const run = async () => {
   check("auto: English paragraph stays on the left", textSide($("p-en")) === "left");
   check("auto: paragraph starting in Arabic is on the right", textSide($("p-ar-mixed")) === "right");
   check("auto: paragraph starting in English is on the left", textSide($("p-en-mixed")) === "left");
+  check("auto: a paragraph of Arabic-Indic digits alone is left alone", direction($("p-digits")) === "ltr" && !$("p-digits").hasAttribute("data-rtl-chat"), direction($("p-digits")));
+  check("auto: an English paragraph with Arabic-Indic digits stays ltr", direction($("p-en-digits")) === "ltr", direction($("p-en-digits")));
   check("auto: Arabic heading is on the right", textSide($("h-ar")) === "right");
   check("auto: Arabic user bubble is on the right", textSide($("user-bubble")) === "right");
 

@@ -102,7 +102,9 @@
   };
 
   // Hebrew, Arabic and the other right-to-left scripts, with their presentation forms.
-  const RTL_LETTER = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFC]/;
+  // These blocks also hold digits, punctuation and marks, which are not letters and
+  // do not decide a paragraph's direction, so a character counts only once it is a letter.
+  const RTL_BLOCK = /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFC]/;
   const LETTER = /\p{L}/u;
   // Text is right-to-left once this share of its letters is. The first letter is a
   // poor guide: Arabic sentences open with a Latin name or term all the time.
@@ -114,12 +116,9 @@
     let rtl = 0;
     let letters = 0;
     for (const char of String(text || "").slice(0, SAMPLE)) {
-      if (RTL_LETTER.test(char)) {
-        rtl++;
-        letters++;
-      } else if (LETTER.test(char)) {
-        letters++;
-      }
+      if (!LETTER.test(char)) continue;
+      letters++;
+      if (RTL_BLOCK.test(char)) rtl++;
     }
     if (letters === 0) return null;
     return rtl / letters >= RTL_SHARE ? "rtl" : "ltr";

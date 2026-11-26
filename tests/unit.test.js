@@ -128,6 +128,27 @@ test("detectDirection has no opinion on text without letters", () => {
   }
 });
 
+// Arabic-Indic and Extended Arabic-Indic digits, Arabic punctuation and Arabic marks
+// sit in the Arabic block but are not letters, so they never count toward a direction.
+const ARABIC_INDIC = "٠١٢٣٤٥٦٧٨٩";
+const PERSIAN = "۰۱۲۳۴۵۶۷۸۹";
+
+test("detectDirection does not count right-to-left digits, punctuation or marks as letters", () => {
+  for (const text of [
+    ARABIC_INDIC,
+    PERSIAN,
+    "١٢٫٥٪",
+    "، ؛ ؟ ٭ ۔",
+    "َِّ",
+  ]) {
+    assert.equal(R.detectDirection(text), null, JSON.stringify(text));
+  }
+  assert.equal(R.detectDirection(`Call ${ARABIC_INDIC} now`), "ltr");
+  assert.equal(R.detectDirection(`Order ${PERSIAN}, please`), "ltr");
+  assert.equal(R.detectDirection(`اتصل على ${ARABIC_INDIC}`), "rtl");
+  assert.equal(R.detectDirection("مَرْحَبًا بِكُمْ"), "rtl");
+});
+
 test("buildCss in auto mode sets no direction of its own and keeps code LTR", () => {
   const css = R.buildCss(R.findSite("chatgpt.com"), "auto");
   assert.doesNotMatch(css, /direction:\s*rtl/);
