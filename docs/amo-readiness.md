@@ -1,11 +1,9 @@
 # AMO readiness
 
 What was checked before submitting RTL Chat to addons.mozilla.org (AMO), where each
-fact came from, and what is still open. Everything was read on 2026-10-13 unless a
-section gives its own date. A test build, 0.9.0, has been signed in the unlisted
-channel and passed the restart test on 2026-10-14. The 1.0.0 package is built and the
-listing choices are made; nothing has been submitted for listing. The repository is
-public, at `https://github.com/musaad-sharikh/rtl-chat`.
+fact came from, and what a submission needs. Everything was read on 2026-10-13 unless a
+section gives its own date. The repository is public, at
+`https://github.com/musaad-sharikh/rtl-chat`.
 
 ## Name, add-on URL and add-on ID
 
@@ -103,7 +101,7 @@ Mozilla documents two ways to an extension that survives one:
 
 A version number must be unique across all channels, and a listed version must be
 higher than every version signed before it. A build signed for this test therefore has
-to carry a lower number than the one meant for the listing, 1.0.0.
+to carry a lower number than the next version meant for the listing.
 
 The second way was taken, with 0.9.0: "A signed test build" below.
 
@@ -116,11 +114,9 @@ Read on 2026-10-13 from the Extension Workshop (`publish/developer-accounts/`,
 server documentation (`topics/api/auth.html`, `topics/api/addons.html`) and MDN's
 `manifest.json/version` page.
 
-Version 0.9.0 was submitted on 2026-10-13 by the owner, through the Developer Hub, for
-self-distribution. AMO's email says it passed the automated screening and is
-tentatively approved, and that a person may still review it at any time and ask for
-changes. The add-on ID `rtl-chat@musaad-sharikh` is now registered to the owner's
-account and the number 0.9.0 is used up.
+Version 0.9.0 is signed for self-distribution, through the Developer Hub. The add-on
+ID `rtl-chat@musaad-sharikh` is registered to the owner's account, and the number
+0.9.0 is used up.
 
 The signed file, SHA-256
 `2352346e5dbc3b7c7ae6d1405474d87e60418cb8f1ac959ea1be3600abcaf05f`, carries Mozilla's
@@ -194,7 +190,8 @@ What the sources state:
 Not found in what was read: the Developer Hub's own steps for adding a first listed
 version to an add-on that has only unlisted ones, where in that flow the add-on URL is
 edited, and whether Firefox for Android is ticked by default. The manifest has no
-`gecko_android` key.
+`gecko_android` key, so the platform boxes in the submission form are read before each
+listed submission: Firefox ticked, Firefox for Android not.
 
 ## Listing requirements
 
@@ -240,8 +237,3 @@ not capture the popup panel. The listing starts with the two above.
 - **By hand, the current build has only the re-check on Claude, and the restart test on
   the signed 0.9.0 copy of it**, which both passed. What they did not cover is in
   `docs/live-testing.md`.
-- **Whether AMO accepts `rtl-chat` as the add-on URL** is known only at submission.
-- **The platform boxes in the submission form** are to be read before continuing:
-  Firefox ticked, Firefox for Android not.
-- **The submission itself** is the owner's, from the Mozilla developer account that
-  submitted 0.9.0, with the choices in `docs/amo-listing.md`.

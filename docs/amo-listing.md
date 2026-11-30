@@ -89,7 +89,7 @@ RTL Chat تصحّح الاتجاه فقرة فقرة:
 |---|---|
 | Distribution | "On this site": listed on AMO |
 | Platform | Firefox for desktop only; Firefox for Android left unticked |
-| Add-on URL | `rtl-chat`, if AMO accepts it; the add-on has a generated one from the test submission, to be edited |
+| Add-on URL | `rtl-chat` |
 | Categories | Appearance, Language Support |
 | Licence | MIT, as in `LICENSE` |
 | Privacy policy | none: the extension itself transmits nothing; Firefox Sync is the browser's own feature |
