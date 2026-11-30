@@ -9,16 +9,9 @@ section gives its own date. The repository is public, at
 
 Source: AMO's public API, `https://addons.mozilla.org/api/v5/addons/`.
 
-| Question | Reading | What it shows |
-|---|---|---|
-| Is the add-on URL `rtl-chat` taken? | `addon/rtl-chat/` answers 404; so do `rtlchat` and `rtl_chat` | No public add-on uses it |
-| Is the add-on ID `rtl-chat@musaad-sharikh` taken? | `addon/rtl-chat@musaad-sharikh/` answers 404 | No public add-on uses it |
-| Is another add-on named exactly "RTL Chat"? | `search/?q=rtl chat`, Firefox extensions, the first 150 of 1335 results by relevance, every locale of each name | None |
-
-The public API shows public listings only. An add-on that is unlisted, disabled or
-deleted would not appear, so a 404 does not prove the URL or the ID was never used. AMO
-checks both for good at submission: it warns when the URL is taken, and the URL is
-assigned from the name unless edited.
+AMO checks the add-on URL and the add-on ID for uniqueness at submission: it warns when
+the URL is taken, and the URL is assigned from the name unless edited. The public API
+shows public listings only, so it cannot prove a URL or an ID was never used.
 
 A similar name and a conflicting identifier are different things. Only the URL and the
 ID must be unique. Names need not be: three separate public add-ons are each called
